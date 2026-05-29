@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/messenger
+    username: postgres
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: none
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+logging:
+  level:
+    com.messenger: DEBUG
+    org.springframework.web: INFO
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+jwt:
+  secret: "mySuperSecretKeyForJWTThatIsAtLeast32CharsLong1234!"
+  expiration: 86400000
